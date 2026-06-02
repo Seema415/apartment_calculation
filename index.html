@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apartment Rent Management</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container-fluid">
+            <span class="navbar-brand mb-0 h1">
+                Apartment Rent Management
+            </span>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container mt-4">
+
+        <!-- Dashboard -->
+        <div class="row mb-4">
+
+            <div class="col-md-3 mb-3">
+                <div class="card dashboard-card">
+                    <div class="card-body">
+                        <h5>Total Rooms</h5>
+                        <h2 id="totalRooms">0</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3 mb-3">
+                <div class="card dashboard-card">
+                    <div class="card-body">
+                        <h5>Total Collection</h5>
+                        <h2 id="totalCollection">₹0</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3 mb-3">
+                <div class="card dashboard-card">
+                    <div class="card-body">
+                        <h5>Pending</h5>
+                        <h2 id="pendingAmount">₹0</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3 mb-3">
+                <div class="card dashboard-card">
+                    <div class="card-body">
+                        <h5>Electricity Total</h5>
+                        <h2 id="electricityTotal">₹0</h2>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Add Tenant Form -->
+        <div class="card mb-4">
+            <div class="card-header">
+                Add / Update Tenant
+            </div>
+
+            <div class="card-body">
+
+                <div class="row">
+
+                    <div class="col-md-3 mb-3">
+                        <label>Room Number</label>
+                        <select id="roomNo" class="form-control">
+                            <option>201</option>
+                            <option>202</option>
+                            <option>203</option>
+                            <option>204</option>
+                            <option>301</option>
+                            <option>302</option>
+                            <option>303</option>
+                            <option>304</option>
+                            <option>401</option>
+
+                            <option>01</option>
+                            <option>02</option>
+                            <option>03</option>
+                            <option>101</option>
+
+                            <option>G01</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+                        <label>Tenant Name</label>
+                        <input type="text" id="tenantName" class="form-control">
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+                        <label>Rent</label>
+                        <input type="number" id="rent" class="form-control">
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+                        <label>Deposit</label>
+                        <input type="number" id="deposit" class="form-control">
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+                        <label>Maintenance</label>
+                        <input type="number" id="maintenance" class="form-control" value="0">
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+                        <label>Previous Reading</label>
+                        <input type="number" id="previousReading" class="form-control">
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+                        <label>Current Reading</label>
+                        <input type="number" id="currentReading" class="form-control">
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+                        <label>Electricity Rate</label>
+                        <input type="number" id="electricityRate" class="form-control" value="12">
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+                        <label>Extra Charges</label>
+                        <input type="number" id="extraCharges" class="form-control" value="0">
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+                        <label>Discount</label>
+                        <input type="number" id="discount" class="form-control" value="0">
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+                        <label>Payment Status</label>
+                        <select id="paymentStatus" class="form-control">
+                            <option>Paid</option>
+                            <option>Pending</option>
+                            <option>Partial</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <button class="btn btn-primary mt-3" onclick="saveTenant()">
+                    Save Tenant
+                </button>
+
+            </div>
+        </div>
+
+	<!-- Search and Export -->
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap">
+
+    <input
+        type="text"
+        id="searchRoom"
+        class="form-control w-50"
+        placeholder="Search Room Number..."
+        onkeyup="searchTenant()"
+    >
+
+    <button class="btn btn-success mt-2 mt-md-0"
+        onclick="exportToExcel()">
+        Export Excel
+    </button>
+
+</div>
+
+        <!-- Tenant Table -->
+        <div class="card">
+            <div class="card-header">
+                Tenant Records
+            </div>
+
+            <div class="card-body table-responsive">
+
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Room</th>
+                            <th>Name</th>
+                            <th>Rent</th>
+                            <th>Electricity</th>
+                            <th>Maintenance</th>
+                            <th>Extra</th>
+                            <th>Discount</th>
+                            <th>Total</th>
+                            <th>Status</th>
+			    <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tenantTable">
+
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+
+    </div>
+	<!-- Excel Library -->
+	<script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+
+    <!-- JS -->
+    <script src="script.js"></script>
+
+</body>
+</html>
